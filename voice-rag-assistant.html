@@ -1,0 +1,221 @@
+<!doctype html>
+<!--
+  File: voice-rag-assistant.html
+
+  Description:
+    Case study of the Voice RAG Assistant for the portfolio: what it does, a demo of real
+    recorded answers, how the pipeline works, the key decisions, the measured results, the
+    engineering behind it, problems solved along the way, and honest limits.
+
+  Libraries used:
+    Clash Grotesk (Fontshare) - the one typeface
+    assets/dark-room.css - project; shared styles
+    assets/site.js - project; recorded-answer demo and entrance animations
+
+  Created by: Srikar Gupta
+  Created date: 2026-11-26
+  Updated by: Srikar Gupta
+  Updated date: 2026-11-26
+
+  Change log:
+    2026-11-26  Srikar Gupta  First version.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voice RAG Assistant | Tadakamalla Srikar</title>
+<meta name="description" content="Case study: a voice assistant that answers questions from documents with cited sources, built with faster-whisper, hybrid search, Llama 3.2 and Piper.">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=clash-grotesk@400,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/dark-room.css">
+</head>
+<body>
+
+<nav class="nav" aria-label="Main">
+  <a href="index.html">Tadakamalla Srikar</a>
+  <ul>
+    <li><a href="#demo">Demo</a></li>
+    <li><a href="#how">How it works</a></li>
+    <li><a href="#results">Results</a></li>
+    <li><a href="index.html#projects">All projects</a></li>
+  </ul>
+</nav>
+
+<header class="cs-hero" id="top">
+  <div>
+    <h1 data-reveal>Voice RAG Assistant</h1>
+    <p class="lede" data-reveal>Ask a question out loud about a set of documents and hear a cited answer, or an honest "not found". Runs entirely on a CPU laptop.</p>
+    <div class="actions" data-reveal>
+      <a class="btn" href="https://github.com/srikargupta1144/voice-rag-assistant">Code on GitHub</a>
+      <a class="link" href="#demo">Try the recorded answers</a>
+    </div>
+  </div>
+  <figure style="margin:0" data-reveal>
+    <img src="assets/vra-recording.jpg" alt="The assistant listening to a spoken question, with a live level meter and Stop and send" width="828" height="442">
+    <figcaption>The assistant listening: live level meter, Stop and send, progress through each stage.</figcaption>
+  </figure>
+</header>
+
+<section id="problem" aria-labelledby="problem-h">
+  <div class="two">
+    <h2 id="problem-h" data-reveal>The problem</h2>
+    <div data-reveal>
+      <p>Support and help desks answer the same policy questions every day, and people would rather ask out loud than search a PDF. A plain chatbot sounds confident even when it is wrong, and a voice reply that makes something up is worse than no reply.</p>
+      <p>The goal: answer only from the company's own documents, say which document and page each answer came from, admit when the documents do not cover a question, and start speaking quickly.</p>
+    </div>
+  </div>
+  <div class="stats">
+    <div data-reveal><b>1.000</b><span>Recall@5 with hybrid search and re-ranking, up from 0.933 for embeddings alone</span></div>
+    <div data-reveal><b>0.978</b><span>Mean reciprocal rank: the right passage is nearly always first</span></div>
+    <div data-reveal><b>5 of 5</b><span>questions outside the documents declined instead of guessed</span></div>
+    <div data-reveal><b>259</b><span>unit tests at 95 percent coverage, plus real-model and end-to-end suites</span></div>
+  </div>
+</section>
+
+<section id="demo" aria-labelledby="demo-h">
+  <h2 id="demo-h" data-reveal>Ask it something</h2>
+  <div class="demo" data-demo>
+    <div>
+      <p class="soft" data-reveal>These are real answers the assistant gave in its recorded evaluation run, with the measured time on a CPU-only laptop. Pick a question.</p>
+      <div class="qs" role="group" aria-label="Sample questions" data-reveal>
+        <button type="button" data-q="0">"uh what's the grace period if I'm late paying my Acme premium?"</button>
+        <button type="button" data-q="1">How much is an outgoing international wire at Kova?</button>
+        <button type="button" data-q="2">"hey does Kova charge overdraft fees?"</button>
+        <button type="button" data-q="3">When do I need to file a police report after a theft?</button>
+        <button type="button" data-q="4">Does Acme home insurance pay for my dog's vet bills?</button>
+      </div>
+    </div>
+    <div class="out" data-out-panel aria-live="polite">
+      <span class="verdict" data-out="verdict">Found in the documents</span>
+      <p class="soft" style="margin:16px 0 0" data-out="q">uh what's the grace period if I'm late paying my Acme premium?</p>
+      <p class="ans" data-out="a">The grace period for paying Acme premium is 15 days.</p>
+      <p class="soft" style="font-size:var(--step-small);margin:0">Source: <span data-out="source">acme_home_insurance_policy.pdf, page 6</span></p>
+      <dl>
+        <div><dt>Re-ranker score</dt><dd data-out="score">7.30</dd></div>
+        <div><dt>Search</dt><dd data-out="retrieval">0.9 s</dd></div>
+        <div><dt>Total, CPU only</dt><dd data-out="total">22.0 s</dd></div>
+      </dl>
+    </div>
+  </div>
+  <p class="soft" style="margin-top:20px;font-size:var(--step-small)" data-reveal>The sample documents describe two made-up companies, Acme Mutual Insurance and Kova Bank, written for this project.</p>
+</section>
+
+<section id="how" aria-labelledby="how-h">
+  <h2 id="how-h" data-reveal>How it works</h2>
+  <ol class="flow" data-reveal>
+    <li><b>Listen</b><span>faster-whisper (small, int8) turns speech into text; voice activity detection drops silence; a vocabulary prompt keeps brand names right.</span></li>
+    <li><b>Clean up</b><span>Filler words are stripped; a short LLM rewrite runs only when the question sounds conversational.</span></li>
+    <li><b>Search</b><span>FAISS with BGE embeddings finds meaning, BM25 finds exact words; reciprocal rank fusion merges them; a cross-encoder re-ranks the top 20.</span></li>
+    <li><b>Check the evidence</b><span>If the best passage scores below the threshold, the answer is "not found" and the model is never called.</span></li>
+    <li><b>Answer</b><span>Llama 3.2 3B through Ollama answers only from the top three passages and cites each fact by number, mapped back to file and page.</span></li>
+    <li><b>Speak</b><span>Piper reads each sentence as soon as it is written, streamed over a WebSocket, so playback starts before the answer is done.</span></li>
+  </ol>
+</section>
+
+<section id="decisions" aria-labelledby="decisions-h">
+  <h2 id="decisions-h" data-reveal>Key decisions</h2>
+  <table class="data" data-reveal>
+    <thead><tr><th scope="col">Choice</th><th scope="col">Why</th></tr></thead>
+    <tbody>
+      <tr><td>Chunks split at headings, about 500 tokens, 50 overlap</td><td>One topic per chunk; the heading repeated in each so it stands alone; overlap keeps boundary facts whole.</td></tr>
+      <tr><td>Hybrid search, not embeddings alone</td><td>Embeddings blur fee names, amounts and codes; BM25 catches them. Together they lifted Recall@5 to 0.967, and re-ranking to 1.000.</td></tr>
+      <tr><td>Reciprocal rank fusion</td><td>Uses ranks only, so cosine and BM25 scores never need calibrating against each other.</td></tr>
+      <tr><td>Evidence gate on the re-ranker score</td><td>Weak evidence never reaches the model: no invented answers and no wasted call.</td></tr>
+      <tr><td>Numbered citations</td><td>A small model copies "[1]" reliably but mangles file names; code maps numbers to source and page.</td></tr>
+      <tr><td>Few-shot with made-up examples</td><td>Teaches the citation format and the exact not-found reply without leaking facts into answers.</td></tr>
+      <tr><td>Local models with a hosted switch</td><td>Free and private on a laptop; one setting moves the model to any OpenAI-compatible API.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="results" aria-labelledby="results-h">
+  <h2 id="results-h" data-reveal>Results</h2>
+  <div class="two">
+    <div data-reveal>
+      <h3>Search quality</h3>
+      <p class="soft">30 answerable test questions over 36 chunks, no language model involved.</p>
+      <img src="assets/vra-answer.jpg" alt="An answer found in the documents, with its source and the time spent in each stage" width="828" height="562" loading="lazy" style="margin-top:24px">
+    </div>
+    <table class="data" data-reveal>
+      <thead><tr><th scope="col">Search</th><th scope="col" class="num">Recall@5</th><th scope="col" class="num">MRR@10</th><th scope="col" class="num">Median time</th></tr></thead>
+      <tbody>
+        <tr><td>Embeddings only (FAISS, BGE)</td><td class="num">0.933</td><td class="num">0.919</td><td class="num">51 ms</td></tr>
+        <tr><td>BM25 only</td><td class="num">0.967</td><td class="num">0.904</td><td class="num">under 1 ms</td></tr>
+        <tr><td>Hybrid (reciprocal rank fusion)</td><td class="num">0.967</td><td class="num">0.913</td><td class="num">48 ms</td></tr>
+        <tr class="best"><td>Hybrid and cross-encoder re-rank</td><td class="num">1.000</td><td class="num">0.978</td><td class="num">714 ms</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="two" style="margin-top:clamp(48px,6vw,88px)">
+    <div data-reveal>
+      <h3>Answer quality</h3>
+      <p class="soft">35 questions, 5 of them outside the documents, Llama 3.2 3B at temperature 0.1.</p>
+    </div>
+    <table class="data" data-reveal>
+      <thead><tr><th scope="col">Prompt</th><th scope="col" class="num">Faithfulness</th><th scope="col" class="num">Answered</th><th scope="col" class="num">Declined</th><th scope="col" class="num">Citation correct</th></tr></thead>
+      <tbody>
+        <tr class="best"><td>Few-shot</td><td class="num">0.857</td><td class="num">0.933</td><td class="num">1.000</td><td class="num">1.000</td></tr>
+        <tr><td>Zero-shot</td><td class="num">0.828</td><td class="num">0.967</td><td class="num">0.800</td><td class="num">0.966</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="two" style="margin-top:clamp(48px,6vw,88px)">
+    <div data-reveal>
+      <h3>Where the time goes</h3>
+      <p class="soft">One spoken question on a laptop CPU. The local model is the bottleneck; a hosted model or a GPU removes most of the wait.</p>
+    </div>
+    <table class="data" data-reveal>
+      <thead><tr><th scope="col">Stage</th><th scope="col" class="num">Time</th></tr></thead>
+      <tbody>
+        <tr><td>Speech to text</td><td class="num">4.5 s</td></tr>
+        <tr><td>Question clean-up (casual speech only)</td><td class="num">4.1 s</td></tr>
+        <tr><td>Search and re-rank</td><td class="num">0.9 s</td></tr>
+        <tr><td>Language model, prompt and answer</td><td class="num">7.1 s</td></tr>
+        <tr><td>Text to speech, all sentences</td><td class="num">1.1 s</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="engineering" aria-labelledby="eng-h">
+  <h2 id="eng-h" data-reveal>Engineering and problems solved</h2>
+  <div class="stories">
+    <div data-reveal><h3>Tests at three levels</h3><p>259 fast unit tests at 95 percent coverage with a 90 percent floor, functional tests with the real models, and end-to-end tests against Ollama. GitHub Actions fails the build if Recall@5 drops below the baseline.</p></div>
+    <div data-reveal><h3>"Kova" heard as "COVID"</h3><p>The small Whisper model did not know the brand name. A short vocabulary prompt fixed it, a cheap fix before reaching for a bigger model.</p></div>
+    <div data-reveal><h3>Recordings of 0.18 seconds</h3><p>Every voice question failed with "no speech detected". The server log showed every clip was 0.18 seconds: the page only recorded while a button was held. Tap to record, Stop and send, a level meter and length checks fixed it.</p></div>
+    <div data-reveal><h3>A security check in a library</h3><p>CI failed on Linux only: a new NLTK release refuses data files with more than one hard link, and uv installs packages with hard links. Copying instead of linking fixed it.</p></div>
+  </div>
+</section>
+
+<section id="limits" aria-labelledby="limits-h">
+  <div class="two">
+    <h2 id="limits-h" data-reveal>Honest limits</h2>
+    <ul data-reveal style="margin:0;padding-left:1.1em;display:grid;gap:12px">
+      <li>The test set is small and written by the same author as the documents, so real-world numbers would be lower.</li>
+      <li>The answer judge is the same small model, so faithfulness is a rough signal.</li>
+      <li>One real question is wrongly declined: its page is mostly a list of exclusions, so it scores as weak evidence.</li>
+      <li>Slow on a CPU; English only; the Docker and cloud setup is written but not yet deployed.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="contact" id="contact" aria-labelledby="contact-h">
+  <h2 id="contact-h" data-reveal>Talk about this project</h2>
+  <a class="big" href="mailto:srikartadakamalla22@gmail.com?subject=Voice%20RAG%20Assistant" data-reveal>srikartadakamalla22@gmail.com</a>
+  <div class="rows" data-reveal>
+    <a class="link" href="https://github.com/srikargupta1144/voice-rag-assistant">Code on GitHub</a>
+    <a class="link" href="index.html">Back to the portfolio</a>
+  </div>
+</section>
+
+<footer>
+  <span>Tadakamalla Srikar, AI / ML engineer</span>
+  <span class="mid"><a href="index.html">Portfolio</a><a href="index.html#projects">All projects</a></span>
+  <span class="right">Faster-whisper, FAISS, BM25, Llama 3.2, Piper, FastAPI</span>
+</footer>
+
+<script src="assets/site.js"></script>
+</body>
+</html>

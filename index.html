@@ -1,138 +1,205 @@
-<!DOCTYPE html>
+<!doctype html>
+<!--
+  File: index.html
+
+  Description:
+    Portfolio of Tadakamalla Srikar, AI / ML engineer. Design direction "The dark room": one
+    dark field in which the photograph and project pictures are lit like exhibits. Sections:
+    intro, about, skills, projects (shown equally, each with a link), experience, awards and
+    education, contact. The Voice RAG Assistant has its own case-study page.
+
+  Libraries used:
+    Clash Grotesk (Fontshare) - the one typeface
+    assets/site.js - project; entrance animations
+
+  Created by: Srikar Gupta
+  Created date:
+  Updated by: Srikar Gupta
+  Updated date: 2026-11-26
+
+  Change log:
+    2026-11-26  Srikar Gupta  Redesigned: dark-room direction, enhanced photo, balanced
+                              intro, skills, projects, experience, awards and contact;
+                              Voice RAG Assistant case-study page added.
+-->
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Tadakamalla Srikar | AI Engineer</title>
-<meta name="description" content="Tadakamalla Srikar, AI Engineer building production LLM, NLP and computer vision systems on Azure and Kubernetes.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-:root {
-  --bg: #f7f8fa; --card: #ffffff; --text: #1c2430; --muted: #5b6676;
-  --line: #e3e7ee; --accent: #2457d6; --chip: #eef2fb;
-}
-@media (prefers-color-scheme: dark) {
-  :root { --bg: #0f1419; --card: #171d25; --text: #e6eaf0; --muted: #9aa5b4;
-          --line: #263040; --accent: #7aa2ff; --chip: #1e2733; }
-}
-* { box-sizing: border-box; }
-body { margin: 0; background: var(--bg); color: var(--text);
-       font: 16px/1.6 Inter, system-ui, -apple-system, Segoe UI, sans-serif; }
-a { color: var(--accent); text-decoration: none; }
-a:hover { text-decoration: underline; }
-.wrap { max-width: 960px; margin: 0 auto; padding: 32px 16px 64px; }
-header { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; margin-bottom: 32px; }
-header img { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; border: 3px solid var(--line); }
-header h1 { margin: 0; font-size: 2rem; }
-header .role { margin: 4px 0 8px; color: var(--muted); font-weight: 500; }
-.links { display: flex; gap: 16px; flex-wrap: wrap; font-weight: 500; }
-section { background: var(--card); border: 1px solid var(--line); border-radius: 12px;
-          padding: 20px 24px; margin-bottom: 20px; }
-h2 { margin: 0 0 12px; font-size: 1.15rem; letter-spacing: .02em; }
-h3 { margin: 16px 0 4px; font-size: 1rem; }
-.meta { color: var(--muted); font-size: .9rem; margin: 0 0 8px; }
-ul { margin: 6px 0 0; padding-left: 20px; }
-li { margin-bottom: 6px; }
-.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 12px; }
-.chips span { background: var(--chip); border-radius: 999px; padding: 4px 12px; font-size: .85rem; }
-.skill-row { margin-bottom: 4px; }
-.skill-row b { display: block; font-size: .9rem; color: var(--muted); }
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
-.proj { border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
-.proj h3 { margin-top: 0; }
-.proj p { margin: 0; color: var(--muted); font-size: .92rem; }
-footer { text-align: center; color: var(--muted); font-size: .85rem; margin-top: 32px; }
-</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tadakamalla Srikar | AI / ML Engineer</title>
+<meta name="description" content="Tadakamalla Srikar, AI / ML engineer building voice, retrieval and LLM systems that run in production.">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=clash-grotesk@400,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/dark-room.css">
 </head>
 <body>
-<div class="wrap">
 
-<header>
-  <img src="self.jpg" alt="Tadakamalla Srikar">
-  <div>
-    <h1>Tadakamalla Srikar</h1>
-    <p class="role">AI Engineer &middot; Associate AI Engineer at Centific</p>
-    <div class="links">
-      <a href="mailto:srikartadakamalla22@gmail.com">Email</a>
-      <a href="https://www.linkedin.com/in/srikar-tadakamalla-1a5a43221/" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="https://github.com/srikargupta1144" target="_blank" rel="noopener">GitHub</a>
-      <span class="meta" style="margin:0">Sangareddy, India</span>
+<nav class="nav" aria-label="Main">
+  <a href="#top">Tadakamalla Srikar</a>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<header class="intro" id="top">
+  <div class="intro-text">
+    <h1 data-reveal>Tadakamalla Srikar</h1>
+    <p class="intro-role" data-reveal>AI / ML Engineer at Centific, building voice, retrieval and LLM systems that run in production.</p>
+    <p class="intro-sub" data-reveal>Two years of shipping speech pipelines, LLM classification, privacy layers and video AI as tested Python services on Azure and Kubernetes. Based in Sangareddy, India.</p>
+    <div class="actions" data-reveal>
+      <a class="btn" href="mailto:srikartadakamalla22@gmail.com?subject=Hello%20Srikar">Email me</a>
+      <a class="link" href="#projects">View projects</a>
+      <a class="link" href="https://github.com/srikargupta1144">GitHub</a>
+      <a class="link" href="https://www.linkedin.com/in/srikar-tadakamalla-1a5a43221/">LinkedIn</a>
     </div>
   </div>
+  <figure class="intro-photo" data-reveal>
+    <img src="assets/photo-portrait.jpg" alt="Tadakamalla Srikar in a suit, outdoors" width="960" height="1200">
+  </figure>
 </header>
 
-<section>
-  <h2>About</h2>
-  <p style="margin:0">AI Engineer building production LLM, NLP and computer vision systems as Python microservices on Azure and Kubernetes (AKS). Experienced in PII detection and data privacy, distributed inference with Apache Ray, and data pipelines with lineage and audit trails. Co-inventor on a published vehicle-safety patent.</p>
-</section>
-
-<section>
-  <h2>Technical Skills</h2>
-  <div class="skill-row"><b>Languages</b></div>
-  <div class="chips"><span>Python</span><span>SQL</span></div>
-  <div class="skill-row"><b>AI / ML</b></div>
-  <div class="chips"><span>LLMs (GPT-4o, Gemini, Gemma, Whisper)</span><span>NLP</span><span>NER</span><span>Presidio</span><span>GLiNER</span><span>Computer Vision</span><span>YOLOv11</span><span>RAG</span><span>Prompt Engineering</span><span>XGBoost</span><span>PyTorch</span><span>TensorFlow</span><span>scikit-learn</span></div>
-  <div class="skill-row"><b>Data &amp; Cloud</b></div>
-  <div class="chips"><span>Azure</span><span>Kubernetes (AKS)</span><span>Docker</span><span>Apache Ray</span><span>RabbitMQ</span><span>SQL Server</span><span>Databricks</span><span>MinIO</span><span>Amazon S3</span><span>ETL/ELT</span><span>REST APIs</span></div>
-  <div class="skill-row"><b>Practices</b></div>
-  <div class="chips" style="margin-bottom:0"><span>Microservices</span><span>Data Privacy</span><span>Data Lineage</span><span>pytest</span><span>SonarCloud</span><span>CI/CD</span></div>
-</section>
-
-<section>
-  <h2>Experience</h2>
-
-  <h3>Associate AI Engineer, Centific</h3>
-  <p class="meta">Oct 2024 &ndash; Present &middot; Chennai, India</p>
-  <ul>
-    <li><b>PII Pseudonymization Platform:</b> PII detection and anonymization with Presidio, GLiNER, LLMs and custom recognizers for financial, identity and healthcare data, backed by a SQL Server pseudonym store that keeps referential integrity across datasets. PII verification and data profiling with audit lineage on AKS.</li>
-    <li><b>Pseudonym Consistency &amp; Data Repair:</b> root-cause analysis and fix so every variant of a real value maps to one consistent pseudonym; rule engine and parallel, read-only repair tooling with safe apply, change log and rollback, backed by a large automated test suite.</li>
-    <li><b>AI Data Foundry (AIDF):</b> Python microservices and ETL/ELT pipelines across MinIO, Azure Blob and S3, with LLM-based dataset classification using few-shot prompting, plus data lineage and quality controls.</li>
-    <li><b>Video Analytics Platform:</b> real-time RTSP video AI microservices (perimeter breach, crowd counting, evidence creation) with RabbitMQ messaging and ROI-based breach and occupancy logic.</li>
-    <li><b>Video Pre-Annotation Pipeline:</b> distributed video analysis with YOLOv11, Grounding DINO, Cosmos Reason and pose models on Apache Ray and Ray Serve for CPU/GPU inference.</li>
-    <li><b>Healthcare NLP:</b> speech-to-structured pipeline with Whisper transcription, speaker diarization, PII redaction and GPT-4o detection of sensitive clinical topics.</li>
-    <li><b>Credit Risk ML:</b> credit-risk (XGBoost) and loan-default early-warning (Balanced Random Forest) models with IFRS 9 PD, LGD and EAD for Expected Loss and staging.</li>
-  </ul>
-
-  <h3>AI &amp; ML Research Intern, IIT Hyderabad</h3>
-  <p class="meta">Feb 2024 &ndash; Aug 2024 &middot; Hyderabad, India</p>
-  <ul><li>CNN and LSTM models (TensorFlow) on GRACE satellite data to analyze groundwater trends in the Ganga basin.</li></ul>
-
-  <h3>Machine Learning Intern, Exposys Data Labs</h3>
-  <p class="meta">Dec 2023 &ndash; Jan 2024 &middot; Bengaluru, India</p>
-  <ul><li>Customer segmentation with K-means clustering for targeted marketing insights.</li></ul>
-</section>
-
-<section>
-  <h2>Selected Projects</h2>
-  <div class="grid">
-    <div class="proj"><h3><a href="https://github.com/srikargupta1144/NLP-Driven-Sentiment-API-for-Amazon-Reviews" target="_blank" rel="noopener">NLP Sentiment API</a></h3><p>Sentiment classification of Amazon product reviews served through an API.</p></div>
-    <div class="proj"><h3><a href="https://github.com/srikargupta1144/Insurance-Prediction-Streamlit-app" target="_blank" rel="noopener">Insurance Charge Prediction</a></h3><p>Streamlit app with a PyCaret model for real-time insurance charge prediction.</p></div>
-    <div class="proj"><h3><a href="https://github.com/srikargupta1144/NLP_Question_Pairs" target="_blank" rel="noopener">Quora Question Pairs</a></h3><p>Semantic similarity detection for duplicate questions with NLP preprocessing.</p></div>
-    <div class="proj"><h3><a href="https://github.com/srikargupta1144/Real-time-face-detection-using-opencv" target="_blank" rel="noopener">Real-time Face Detection</a></h3><p>Live face detection with OpenCV.</p></div>
-    <div class="proj"><h3><a href="https://github.com/srikargupta1144/Acatalyst-Aluminium-chatbot" target="_blank" rel="noopener">Aluminium Domain Chatbot</a></h3><p>Domain chatbot built in Python.</p></div>
-    <div class="proj"><h3>Vehicle Proximity Alert System</h3><p>Door-opening hazard detection; published patent and Best Implementation award, OIST Bhopal.</p></div>
+<section class="about" id="about" aria-labelledby="about-h">
+  <div class="panel">
+    <div>
+      <h2 id="about-h" data-reveal>About me</h2>
+      <p class="statement" data-reveal>I like the whole path: the problem, the data, the model choice, a measured evaluation and a tested service.</p>
+      <img class="portrait" src="assets/photo-square.jpg" alt="Portrait of Tadakamalla Srikar" width="800" height="800" loading="lazy" data-reveal>
+    </div>
+    <dl class="facts" data-reveal>
+      <div><dt>Now</dt><dd>Associate AI Engineer, Centific, since Oct 2024</dd></div>
+      <div><dt>Focus</dt><dd>Speech, RAG, LLM evaluation, PII and privacy, distributed inference</dd></div>
+      <div><dt>Before</dt><dd>AI and ML Research Intern, IIT Hyderabad</dd></div>
+      <div><dt>Education</dt><dd>B.Tech, Artificial Intelligence and Data Science, Woxsen University, 2025</dd></div>
+      <div><dt>Languages</dt><dd>English, Telugu, Hindi</dd></div>
+    </dl>
   </div>
 </section>
 
-<section>
-  <h2>Education</h2>
-  <h3 style="margin-top:0">B.Tech, Artificial Intelligence &amp; Data Science</h3>
-  <p class="meta" style="margin:0">Woxsen University, Hyderabad &middot; 2021 &ndash; 2025</p>
+<section class="skills" id="skills" aria-labelledby="skills-h">
+  <h2 id="skills-h" data-reveal>Skills</h2>
+  <table data-reveal>
+    <tr><th scope="row">LLMs and GenAI</th><td>GPT-4o, Gemini, Gemma, Moondream, Cosmos Reason 7B, Llama, Hugging Face, prompt engineering, RAG, hybrid search, re-ranking, LangGraph, MCP</td></tr>
+    <tr><th scope="row">Voice and NLP</th><td>Whisper, faster-whisper, Piper text-to-speech, speaker diarization, Presidio, GLiNER, PII redaction, LLM classification</td></tr>
+    <tr><th scope="row">ML and DL</th><td>Python, NumPy, Pandas, scikit-learn, PyTorch, TensorFlow, XGBoost, feature engineering, model evaluation</td></tr>
+    <tr><th scope="row">Vision</th><td>YOLOv11, Grounding DINO, pose estimation, OpenCV, RTSP, MediaMTX</td></tr>
+    <tr><th scope="row">Deployment</th><td>FastAPI, REST and WebSocket APIs, Docker, Kubernetes (AKS), Azure, Apache Ray, Ray Serve, RabbitMQ, SQL Server, Databricks</td></tr>
+  </table>
 </section>
 
-<section>
-  <h2>Patent, Awards &amp; Certifications</h2>
-  <ul>
-    <li><b>Published Patent:</b> Vehicle Proximity Alert System for Car Door Openings (co-inventor).</li>
-    <li><b>Best Implementation Award:</b> National-level hackathon, OIST Bhopal.</li>
-    <li>Certified System Administrator, ServiceNow</li>
-    <li>Exploratory Data Analysis for Machine Learning (IBM)</li>
-    <li>Databases and SQL for Data Science with Python (IBM)</li>
-  </ul>
+<section class="projects" id="projects" aria-labelledby="projects-h">
+  <h2 id="projects-h" data-reveal>Projects</h2>
+
+  <div class="proj-list">
+    <article class="proj" data-reveal>
+      <h3>Voice RAG Assistant</h3>
+      <p>Ask a question out loud about a set of documents and hear a cited answer, or an honest "not found". Hybrid search (FAISS and BM25, fused and re-ranked) lifted Recall@5 from 0.933 to 1.000; 259 tests and a CI quality gate.</p>
+      <p class="tools">faster-whisper, FAISS, BM25, Llama 3.2, Piper, FastAPI, WebSocket</p>
+      <p class="plinks"><a class="link" href="voice-rag-assistant.html">Read the case study</a><a class="link" href="https://github.com/srikargupta1144/voice-rag-assistant">Code on GitHub</a></p>
+      <p class="tag">Personal project</p>
+    </article>
+    <article class="proj" data-reveal>
+      <h3>Healthcare speech to structured notes</h3>
+      <p>Doctor-patient recordings through Whisper and speaker diarization, sensitive details redacted, and GPT-4o flagging sensitive clinical topics, so clinicians read structured notes instead of hours of audio.</p>
+      <p class="tools">Whisper, diarization, PII redaction, GPT-4o</p>
+      <p class="tag">Work, Centific</p>
+    </article>
+    <article class="proj" data-reveal>
+      <h3>PII layer for an LLM agent platform</h3>
+      <p>Presidio, GLiNER, an LLM fallback and custom recognizers with consistent fake values across datasets, feeding an environment where an agent answers questions through MCP tools.</p>
+      <p class="tools">Presidio, GLiNER, LLMs, MCP, AKS</p>
+      <p class="tag">Work, Centific</p>
+    </article>
+    <article class="proj" data-reveal>
+      <h3>Pseudonym consistency at scale</h3>
+      <p>Found why one real name received several fakes, wrote the rules that fix it, and repaired 33 production tables (5.4M+ cells) with dry runs and rollback; 2,500+ tests; storage cut from 297 GB to 210 GB.</p>
+      <p class="tools">Python, SQL Server, parallel processing</p>
+      <p class="tag">Work, Centific</p>
+    </article>
+    <article class="proj" data-reveal>
+      <h3>LLM dataset classification</h3>
+      <p>Compared Gemma, Moondream, GPT-4o and Gemini with zero-shot and few-shot prompts, tuned for stable labels, and shipped the winner as microservices in ETL/ELT pipelines.</p>
+      <p class="tools">Gemma, GPT-4o, Gemini, prompt engineering</p>
+      <p class="tag">Work, Centific</p>
+    </article>
+    <article class="proj" data-reveal>
+      <h3>Multi-model video inference</h3>
+      <p>YOLOv11, Grounding DINO, a vision-language model and pose models in parallel on Apache Ray and Ray Serve across CPU and GPU, merged into one result per video for human review.</p>
+      <p class="tools">YOLOv11, Grounding DINO, Ray Serve</p>
+      <p class="tag">Work, Centific</p>
+    </article>
+    <article class="proj" data-reveal>
+      <h3>Groundwater trends from satellites</h3>
+      <p>CNN and LSTM models on GRACE satellite time series to study groundwater trends in the Ganga basin.</p>
+      <p class="tools">TensorFlow, CNN, LSTM</p>
+      <p class="tag">Research, IIT Hyderabad</p>
+    </article>
+  </div>
+
+  <p class="earlier" data-reveal>Earlier on GitHub: a <a href="https://github.com/srikargupta1144/NLP-Driven-Sentiment-API-for-Amazon-Reviews">sentiment API for Amazon reviews</a>, an <a href="https://github.com/srikargupta1144/Insurance-Prediction-Streamlit-app">insurance charge predictor</a>, <a href="https://github.com/srikargupta1144/NLP_Question_Pairs">duplicate question detection</a>, <a href="https://github.com/srikargupta1144/Real-time-face-detection-using-opencv">real-time face detection</a> and an <a href="https://github.com/srikargupta1144/Acatalyst-Aluminium-chatbot">aluminium domain chatbot</a>.</p>
 </section>
 
-<footer>Tadakamalla Srikar &middot; English, Telugu, Hindi</footer>
-</div>
+<section id="experience" aria-labelledby="exp-h">
+  <h2 id="exp-h" data-reveal>Experience</h2>
+  <div class="roles">
+    <div class="role">
+      <div data-reveal><h3>Associate AI Engineer, Centific</h3><p class="when">Oct 2024 to present, Chennai</p></div>
+      <ul data-reveal>
+        <li>Speech and LLM pipelines, LLM classification, and the PII and pseudonymization layer described in Projects.</li>
+        <li>Real-time video AI: perimeter-breach and crowd-counting services on live RTSP streams with region-of-interest logic and RabbitMQ.</li>
+        <li>Credit risk ML: XGBoost and Balanced Random Forest models through IFRS 9 Expected Loss with PD, LGD and EAD.</li>
+        <li>Services shipped with Docker on Azure and Kubernetes (AKS), with lineage, quality checks and automated tests.</li>
+      </ul>
+    </div>
+    <div class="role">
+      <div data-reveal><h3>AI and ML Research Intern, IIT Hyderabad</h3><p class="when">Feb to Aug 2024, Hyderabad</p></div>
+      <div class="role-media" data-reveal>
+        <p>CNN and LSTM models in TensorFlow on GRACE satellite time series to study groundwater trends in the Ganga basin, from preprocessing and feature engineering to evaluation.</p>
+        <figure><img src="assets/ganges-brahmaputra-meghna-basins.jpg" alt="Map of the Ganges, Brahmaputra and Meghna basins" loading="lazy"><figcaption>The Ganga basin, the region of the study</figcaption></figure>
+      </div>
+    </div>
+    <div class="role">
+      <div data-reveal><h3>Machine Learning Intern, Exposys Data Labs</h3><p class="when">Dec 2023 to Jan 2024</p></div>
+      <ul data-reveal><li>Customer segmentation with K-means clustering for targeted marketing.</li></ul>
+    </div>
+  </div>
+</section>
+
+<section id="record" aria-labelledby="record-h">
+  <h2 id="record-h" data-reveal>Awards and education</h2>
+  <div class="record">
+    <ul data-reveal>
+      <li><b>Star Award, Centific</b><span>Delivery and impact on AI platform projects</span></li>
+      <li><b>Published patent</b><span>Vehicle Proximity Alert System for Car Door Openings, co-inventor</span></li>
+      <li><b>Best Implementation Award</b><span>National-level hackathon, OIST Bhopal</span></li>
+    </ul>
+    <ul data-reveal>
+      <li><b>B.Tech, Artificial Intelligence and Data Science</b><span>Woxsen University, Hyderabad, 2021 to 2025</span></li>
+      <li><b>Certifications</b><span>ServiceNow Certified System Administrator; IBM Exploratory Data Analysis for ML; IBM Databases and SQL for Data Science</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="contact" id="contact" aria-labelledby="contact-h">
+  <h2 id="contact-h" data-reveal>Let's talk</h2>
+  <a class="big" href="mailto:srikartadakamalla22@gmail.com?subject=Hello%20Srikar" data-reveal>srikartadakamalla22@gmail.com</a>
+  <div class="rows" data-reveal>
+    <a class="link" href="https://www.linkedin.com/in/srikar-tadakamalla-1a5a43221/">LinkedIn</a>
+    <a class="link" href="https://github.com/srikargupta1144">GitHub</a>
+    <span>Sangareddy, India</span>
+  </div>
+</section>
+
+<footer>
+  <span>Tadakamalla Srikar, AI / ML engineer</span>
+  <span class="mid"><a href="#projects">Projects</a><a href="voice-rag-assistant.html">Voice RAG case study</a></span>
+  <span class="right">Map: "Ganges-Brahmaputra-Meghna basins" by Pfly, <a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Ganges-Brahmaputra-Meghna_basins.jpg">Wikimedia Commons</a></span>
+</footer>
+
+<script src="assets/site.js"></script>
 </body>
 </html>
