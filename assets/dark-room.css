@@ -63,16 +63,15 @@ p { margin: 0 0 16px; }
 .link:hover { color: var(--accent); }
 .actions { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; margin-top: 32px; }
 
-/* Intro: name and summary beside the lit portrait */
-.intro { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .9fr); gap: clamp(32px, 5vw, 96px); align-items: center;
-  padding: clamp(24px, 4vw, 56px) var(--m) 0; min-height: calc(100svh - 84px); }
-.intro h1 { margin: 0 0 24px; font-weight: 400; font-size: var(--step-display); line-height: .95; letter-spacing: -.03em; }
-.intro-role { font-size: var(--step-lead); line-height: 1.35; max-width: 30ch; margin-bottom: 20px; }
-.intro-sub { color: var(--soft); max-width: 52ch; }
-.intro-photo { margin: 0; overflow: hidden; }
-.intro-photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover;
-  filter: brightness(.92); transition: filter .6s var(--ease), transform 1.2s var(--ease); }
-.intro-photo:hover img { filter: brightness(1.04); transform: scale(1.02); }
+/* Intro: a small, still photograph beside the name, then the summary */
+.intro { padding: clamp(48px, 9vw, 140px) var(--m) 0; min-height: 0; display: flex;
+  flex-direction: column; justify-content: center; }
+.intro-head { display: flex; align-items: center; gap: clamp(20px, 3vw, 40px); margin-bottom: 28px; }
+.intro-photo { width: clamp(96px, 12vw, 180px); height: auto; aspect-ratio: 1; object-fit: cover;
+  border-radius: 50%; flex: 0 0 auto; }
+.intro h1 { margin: 0; font-weight: 400; font-size: var(--step-display); line-height: .95; letter-spacing: -.03em; }
+.intro-role { font-size: var(--step-lead); line-height: 1.35; max-width: 40ch; margin-bottom: 20px; }
+.intro-sub { color: var(--soft); max-width: 60ch; }
 
 section { padding: clamp(96px, 13vw, 190px) var(--m) 0; }
 h2 { margin: 0 0 40px; font-weight: 400; font-size: var(--step-head); line-height: 1; letter-spacing: -.02em; }
@@ -183,7 +182,7 @@ footer a { color: var(--soft); }
 @media (max-width: 900px) {
   .intro, .panel, .proj-lead, .proj-list, .role, .record, .cs-hero, .two, .demo, .stories { grid-template-columns: minmax(0, 1fr); }
   .intro { min-height: auto; padding-top: 8px; }
-  .intro-photo { max-width: 420px; }
+  .intro-head { flex-direction: column; align-items: flex-start; }
   .cs-hero { min-height: auto; }
   .stats { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .flow { grid-template-columns: minmax(0, 1fr); }
