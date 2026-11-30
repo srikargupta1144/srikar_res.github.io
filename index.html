@@ -15,9 +15,12 @@
   Created by: Srikar Gupta
   Created date:
   Updated by: Srikar Gupta
-  Updated date: 2026-11-26
+  Updated date: 2026-12-01
 
   Change log:
+    2026-12-01  Srikar Gupta  Projects rebuilt: Voice RAG as a featured panel with result
+                              figures, work grouped by theme in rows; new data pipeline,
+                              synthetic data and scheduled verification work; skills updated.
     2026-11-26  Srikar Gupta  New profile photo, shown small and still in the intro; the
                               About panel is text only.
     2026-11-26  Srikar Gupta  Redesigned: dark-room direction, enhanced photo, balanced
@@ -53,8 +56,8 @@
     <img class="intro-photo" src="assets/photo-profile.jpg" alt="Tadakamalla Srikar" width="480" height="480">
     <h1>Tadakamalla Srikar</h1>
   </div>
-  <p class="intro-role" data-reveal>AI / ML Engineer at Centific, building voice, retrieval and LLM systems that run in production.</p>
-  <p class="intro-sub" data-reveal>Two years of shipping speech pipelines, LLM classification, privacy layers and video AI as tested Python services on Azure and Kubernetes. Based in Sangareddy, India.</p>
+  <p class="intro-role" data-reveal>AI / ML Engineer at Centific, building data pipelines, LLM systems and voice AI that run in production.</p>
+  <p class="intro-sub" data-reveal>Two years of shipping data pipelines, LLM labeling and synthetic data, privacy layers, speech and video AI as tested Python services on Azure and Kubernetes. Based in Sangareddy, India.</p>
   <div class="actions" data-reveal>
     <a class="btn" href="mailto:srikartadakamalla22@gmail.com?subject=Hello%20Srikar">Email me</a>
     <a class="link" href="#projects">View projects</a>
@@ -71,7 +74,7 @@
     </div>
     <dl class="facts" data-reveal>
       <div><dt>Now</dt><dd>Associate AI Engineer, Centific, since Oct 2024</dd></div>
-      <div><dt>Focus</dt><dd>Speech, RAG, LLM evaluation, PII and privacy, distributed inference</dd></div>
+      <div><dt>Focus</dt><dd>Data pipelines, LLM labeling and evaluation, synthetic data, privacy, speech and RAG</dd></div>
       <div><dt>Before</dt><dd>AI and ML Research Intern, IIT Hyderabad</dd></div>
       <div><dt>Education</dt><dd>B.Tech, Artificial Intelligence and Data Science, Woxsen University, 2025</dd></div>
       <div><dt>Languages</dt><dd>English, Telugu, Hindi</dd></div>
@@ -82,61 +85,81 @@
 <section class="skills" id="skills" aria-labelledby="skills-h">
   <h2 id="skills-h" data-reveal>Skills</h2>
   <table data-reveal>
-    <tr><th scope="row">LLMs and GenAI</th><td>GPT-4o, Gemini, Gemma, Moondream, Cosmos Reason 7B, Llama, Hugging Face, prompt engineering, RAG, hybrid search, re-ranking, LangGraph, MCP</td></tr>
-    <tr><th scope="row">Voice and NLP</th><td>Whisper, faster-whisper, Piper text-to-speech, speaker diarization, Presidio, GLiNER, PII redaction, LLM classification</td></tr>
-    <tr><th scope="row">ML and DL</th><td>Python, NumPy, Pandas, scikit-learn, PyTorch, TensorFlow, XGBoost, feature engineering, model evaluation</td></tr>
-    <tr><th scope="row">Vision</th><td>YOLOv11, Grounding DINO, pose estimation, OpenCV, RTSP, MediaMTX</td></tr>
-    <tr><th scope="row">Deployment</th><td>FastAPI, REST and WebSocket APIs, Docker, Kubernetes (AKS), Azure, Apache Ray, Ray Serve, RabbitMQ, SQL Server, Databricks</td></tr>
+    <tr><th scope="row">Data engineering</th><td>Python, SQL, PostgreSQL, SQL Server, ETL/ELT, CDC, Databricks (Unity Catalog, Delta Lake), data warehousing, lineage, data quality, Azure Blob, MinIO, S3, RabbitMQ</td></tr>
+    <tr><th scope="row">LLMs and GenAI</th><td>GPT-5, GPT-4o, Grok-4, Gemini, Gemma, Llama, Moondream, Hugging Face, prompt engineering, structured outputs, LLM labeling, synthetic data generation, RAG, hybrid search, re-ranking, MCP</td></tr>
+    <tr><th scope="row">Evaluation</th><td>Golden-set evaluation, LLM quality checking, LLM-as-judge, Recall@k, MRR, regression gates in CI, pytest</td></tr>
+    <tr><th scope="row">Privacy</th><td>PII detection and redaction, pseudonymization, Presidio, GLiNER, Faker, audit metadata</td></tr>
+    <tr><th scope="row">Speech and vision</th><td>Whisper, faster-whisper, Piper text-to-speech, speaker diarization, YOLOv11, Grounding DINO, NVIDIA DeepStream, OpenCV, RTSP</td></tr>
+    <tr><th scope="row">ML and deployment</th><td>PyTorch, scikit-learn, XGBoost, TensorFlow, FastAPI, REST and WebSocket APIs, Docker, Kubernetes (AKS), Azure, Apache Ray, Ray Serve, GitHub Actions, Claude Code, Cursor</td></tr>
   </table>
 </section>
 
 <section class="projects" id="projects" aria-labelledby="projects-h">
   <h2 id="projects-h" data-reveal>Projects</h2>
 
-  <div class="proj-list">
-    <article class="proj" data-reveal>
+  <article class="feature" data-reveal>
+    <div class="feature-text">
       <h3>Voice RAG Assistant</h3>
-      <p>Ask a question out loud about a set of documents and hear a cited answer, or an honest "not found". Hybrid search (FAISS and BM25, fused and re-ranked) lifted Recall@5 from 0.933 to 1.000; 259 tests and a CI quality gate.</p>
+      <p>A personal project: ask a question out loud about a set of documents and hear a cited answer, or an honest "not found". Hybrid search (FAISS and BM25, fused and re-ranked by a cross-encoder), an evidence gate that skips the LLM on weak matches, and an evaluation suite that fails the build when quality drops.</p>
       <p class="tools">faster-whisper, FAISS, BM25, Llama 3.2, Piper, FastAPI, WebSocket</p>
       <p class="plinks"><a class="link" href="voice-rag-assistant.html">Read the case study</a><a class="link" href="https://github.com/srikargupta1144/voice-rag-assistant">Code on GitHub</a></p>
-      <p class="tag">Personal project</p>
-    </article>
-    <article class="proj" data-reveal>
-      <h3>Healthcare speech to structured notes</h3>
-      <p>Doctor-patient recordings through Whisper and speaker diarization, sensitive details redacted, and GPT-4o flagging sensitive clinical topics, so clinicians read structured notes instead of hours of audio.</p>
-      <p class="tools">Whisper, diarization, PII redaction, GPT-4o</p>
-      <p class="tag">Work, Centific</p>
-    </article>
-    <article class="proj" data-reveal>
-      <h3>PII layer for an LLM agent platform</h3>
-      <p>Presidio, GLiNER, an LLM fallback and custom recognizers with consistent fake values across datasets, feeding an environment where an agent answers questions through MCP tools.</p>
-      <p class="tools">Presidio, GLiNER, LLMs, MCP, AKS</p>
-      <p class="tag">Work, Centific</p>
-    </article>
-    <article class="proj" data-reveal>
-      <h3>Pseudonym consistency at scale</h3>
-      <p>Found why one real name received several fakes, wrote the rules that fix it, and repaired 33 production tables (5.4M+ cells) with dry runs and rollback; 2,500+ tests; storage cut from 297 GB to 210 GB.</p>
-      <p class="tools">Python, SQL Server, parallel processing</p>
-      <p class="tag">Work, Centific</p>
-    </article>
-    <article class="proj" data-reveal>
-      <h3>LLM dataset classification</h3>
-      <p>Compared Gemma, Moondream, GPT-4o and Gemini with zero-shot and few-shot prompts, tuned for stable labels, and shipped the winner as microservices in ETL/ELT pipelines.</p>
-      <p class="tools">Gemma, GPT-4o, Gemini, prompt engineering</p>
-      <p class="tag">Work, Centific</p>
-    </article>
-    <article class="proj" data-reveal>
-      <h3>Multi-model video inference</h3>
-      <p>YOLOv11, Grounding DINO, a vision-language model and pose models in parallel on Apache Ray and Ray Serve across CPU and GPU, merged into one result per video for human review.</p>
-      <p class="tools">YOLOv11, Grounding DINO, Ray Serve</p>
-      <p class="tag">Work, Centific</p>
-    </article>
-    <article class="proj" data-reveal>
-      <h3>Groundwater trends from satellites</h3>
-      <p>CNN and LSTM models on GRACE satellite time series to study groundwater trends in the Ganga basin.</p>
-      <p class="tools">TensorFlow, CNN, LSTM</p>
-      <p class="tag">Research, IIT Hyderabad</p>
-    </article>
+    </div>
+    <dl class="figures">
+      <div><dt>Recall@5</dt><dd>0.933 <span>to</span> 1.000</dd></div>
+      <div><dt>MRR</dt><dd>0.978</dd></div>
+      <div><dt>Out-of-scope questions declined</dt><dd>5 of 5</dd></div>
+      <div><dt>Unit tests, 95% coverage</dt><dd>259</dd></div>
+    </dl>
+  </article>
+
+  <div class="work" data-reveal>
+    <h3 class="work-title">Work at Centific</h3>
+
+    <h4 class="group">Data and LLM systems</h4>
+    <div class="row">
+      <h5>Data pipelines and warehouse</h5>
+      <p>Python microservices that ingest, clean, transform and load large datasets from upstream to downstream services, moving data across UNIX servers, Azure Blob, MinIO and S3 into the warehouse.</p>
+      <p class="tools">Python, Databricks, Delta Lake, Strategy pattern</p>
+    </div>
+    <div class="row">
+      <h5>LLM dataset labeling</h5>
+      <p>LLMs classify every pipeline output into categories, returning structured JSON validated against a fixed label set, with prompts and temperature tuned for repeatable labels. Packaged as a library any service can use.</p>
+      <p class="tools">Gemma, Moondream, GPT-4o, Gemini, Unity Catalog</p>
+    </div>
+    <div class="row">
+      <h5>Synthetic data generation</h5>
+      <p>Workflow-driven generation of synthetic text and image data: onboard models by provider, define workflows, and run generate-and-check passes where a second LLM validates each output against quality rules.</p>
+      <p class="tools">GPT-5, Grok-4, PostgreSQL, REST APIs</p>
+    </div>
+
+    <h4 class="group">Privacy and data quality</h4>
+    <div class="row">
+      <h5>PII detection and pseudonymization</h5>
+      <p>Presidio, GLiNER, an LLM fallback and custom recognizers for financial, identity and healthcare data, with consistent fake values; the data feeds an environment where an LLM agent answers through MCP tools.</p>
+      <p class="tools">Presidio, GLiNER, Faker, LLMs, AKS</p>
+    </div>
+    <div class="row">
+      <h5>Scheduled PII verification</h5>
+      <p>A CDC-based scheduled pipeline that checks every table for PII leak rate, coverage and pseudonym consistency, with audit metadata, reports and email alerts. Repair tooling with dry runs and rollback cut storage from 297 GB to 210 GB.</p>
+      <p class="tools">Python, CDC, SQL Server, Azure Monitor</p>
+    </div>
+
+    <h4 class="group">Speech and vision</h4>
+    <div class="row">
+      <h5>Healthcare speech to structured data</h5>
+      <p>Doctor-patient audio through transcription, speaker diarization and PII redaction, with GPT-4o flagging sensitive clinical topics, so clinicians get structured records instead of hours of audio.</p>
+      <p class="tools">Whisper, diarization, GPT-4o</p>
+    </div>
+    <div class="row">
+      <h5>Automatic video labeling</h5>
+      <p>A poller ingests new videos, parallel stages run detection, tracking, quality and face analysis on CPU and GPU, and an aggregator merges everything into one structured JSON per video for human review.</p>
+      <p class="tools">YOLOv11, Grounding DINO, Ray Serve, RunPod</p>
+    </div>
+    <div class="row">
+      <h5>Event-driven video analytics</h5>
+      <p>Real-time perimeter-breach and crowd-counting services on live RTSP streams, with RabbitMQ queues for events and alerts, retries, connection recovery and graceful shutdown.</p>
+      <p class="tools">NVIDIA DeepStream, RabbitMQ, MediaMTX</p>
+    </div>
   </div>
 
   <p class="earlier" data-reveal>Earlier on GitHub: a <a href="https://github.com/srikargupta1144/NLP-Driven-Sentiment-API-for-Amazon-Reviews">sentiment API for Amazon reviews</a>, an <a href="https://github.com/srikargupta1144/Insurance-Prediction-Streamlit-app">insurance charge predictor</a>, <a href="https://github.com/srikargupta1144/NLP_Question_Pairs">duplicate question detection</a>, <a href="https://github.com/srikargupta1144/Real-time-face-detection-using-opencv">real-time face detection</a> and an <a href="https://github.com/srikargupta1144/Acatalyst-Aluminium-chatbot">aluminium domain chatbot</a>.</p>
@@ -148,8 +171,7 @@
     <div class="role">
       <div data-reveal><h3>Associate AI Engineer, Centific</h3><p class="when">Oct 2024 to present, Chennai</p></div>
       <ul data-reveal>
-        <li>Speech and LLM pipelines, LLM classification, and the PII and pseudonymization layer described in Projects.</li>
-        <li>Real-time video AI: perimeter-breach and crowd-counting services on live RTSP streams with region-of-interest logic and RabbitMQ.</li>
+        <li>Data pipelines and warehouse, LLM dataset labeling, synthetic data generation, the PII and verification layer, and speech and video AI, described in Projects.</li>
         <li>Credit risk ML: XGBoost and Balanced Random Forest models through IFRS 9 Expected Loss with PD, LGD and EAD.</li>
         <li>Services shipped with Docker on Azure and Kubernetes (AKS), with lineage, quality checks and automated tests.</li>
       </ul>
