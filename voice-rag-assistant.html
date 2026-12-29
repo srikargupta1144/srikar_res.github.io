@@ -12,22 +12,35 @@
     assets/dark-room.css - project; shared styles
     assets/site.js - project; recorded-answer demo and entrance animations
 
-  Created by: Srikar Gupta
+  Created by: Srikar Tadakamalla
   Created date: 2026-11-26
-  Updated by: Srikar Gupta
+  Updated by: Srikar Tadakamalla
   Updated date: 2026-12-29
 
   Change log:
-    2026-12-29  Srikar Gupta  Test, coverage and search figures matched to the latest runs.
-    2026-12-28  Srikar Gupta  Both app pictures retaken after the app's redesign.
-    2026-11-26  Srikar Gupta  First version.
+    2026-12-29  Srikar Tadakamalla  White and blue with a charcoal option; link preview and tab icon.
+    2026-12-29  Srikar Tadakamalla  Test, coverage and search figures matched to the latest runs.
+    2026-12-28  Srikar Tadakamalla  Both app pictures retaken after the app's redesign.
+    2026-11-26  Srikar Tadakamalla  First version.
 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Voice RAG Assistant | Tadakamalla Srikar</title>
+<title>Voice RAG Assistant | Srikar Tadakamalla</title>
 <meta name="description" content="Case study: a voice assistant that answers questions from documents with cited sources, built with faster-whisper, hybrid search, Llama 3.2 and Piper.">
+<meta name="theme-color" content="#f4f6f9">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://srikargupta1144.github.io/srikar_res.github.io/voice-rag-assistant.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Voice RAG Assistant | Srikar Tadakamalla">
+<meta property="og:description" content="A voice assistant that answers questions from documents with cited sources. How it works, measured results and honest limits.">
+<meta property="og:url" content="https://srikargupta1144.github.io/srikar_res.github.io/voice-rag-assistant.html">
+<meta property="og:image" content="https://srikargupta1144.github.io/srikar_res.github.io/assets/link-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script>try { if (localStorage.getItem("theme") === "charcoal") document.documentElement.dataset.theme = "charcoal"; } catch (e) { /* storage blocked: keep light */ }</script>
 <link rel="preconnect" href="https://api.fontshare.com">
 <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
 <link href="https://api.fontshare.com/v2/css?f[]=clash-grotesk@400,500&display=swap" rel="stylesheet">
@@ -36,13 +49,17 @@
 <body>
 
 <nav class="nav" aria-label="Main">
-  <a href="index.html">Tadakamalla Srikar</a>
+  <a href="index.html">Srikar Tadakamalla</a>
   <ul>
     <li><a href="#demo">Demo</a></li>
     <li><a href="#how">How it works</a></li>
     <li><a href="#results">Results</a></li>
     <li><a href="index.html#projects">All projects</a></li>
   </ul>
+  <div class="themes" role="group" aria-label="Colour theme">
+    <button type="button" data-theme-set="light" aria-pressed="true" aria-label="Light theme" title="Light"><i style="background:#fff"></i><i style="background:#1f4fbf"></i></button>
+    <button type="button" data-theme-set="charcoal" aria-pressed="false" aria-label="Charcoal theme" title="Charcoal"><i style="background:#1a1d20"></i><i style="background:#78aefc"></i></button>
+  </div>
 </nav>
 
 <header class="cs-hero" id="top">
@@ -213,7 +230,7 @@
 </section>
 
 <footer>
-  <span>Tadakamalla Srikar, AI / ML engineer</span>
+  <span>Srikar Tadakamalla, AI / ML engineer</span>
   <span class="mid"><a href="index.html">Portfolio</a><a href="index.html#projects">All projects</a></span>
   <span class="right">Faster-whisper, FAISS, BM25, Llama 3.2, Piper, FastAPI</span>
 </footer>

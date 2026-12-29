@@ -10,13 +10,14 @@
   Libraries used:
     None. Plain browser JavaScript (IntersectionObserver, matchMedia).
 
-  Created by: Srikar Gupta
+  Created by: Srikar Tadakamalla
   Created date: 2026-11-26
-  Updated by: Srikar Gupta
-  Updated date: 2026-11-26
+  Updated by: Srikar Tadakamalla
+  Updated date: 2026-12-29
 
   Change log:
-    2026-11-26  Srikar Gupta  First version.
+    2026-12-29  Srikar Tadakamalla  Theme buttons (light and charcoal), remembered between visits.
+    2026-11-26  Srikar Tadakamalla  First version.
 */
 "use strict";
 
@@ -166,7 +167,32 @@ function setupStageSwap() {
   document.querySelectorAll("[data-stage-key]").forEach((s) => io.observe(s));
 }
 
+/**
+ * Function name: setupTheme
+ * Purpose: Wire the light and charcoal buttons and remember the choice. A small script in
+ *          each page head applies the saved theme before the first paint.
+ * Parameters: none.
+ * Returns: nothing.
+ */
+function setupTheme() {
+  const buttons = document.querySelectorAll("[data-theme-set]");
+  const root = document.documentElement;
+  const mark = () => {
+    const now = root.dataset.theme || "light";
+    buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.themeSet === now)));
+    const meta = document.querySelector("meta[name='theme-color']");
+    if (meta) meta.content = getComputedStyle(root).getPropertyValue("--bg").trim();
+  };
+  buttons.forEach((b) => b.addEventListener("click", () => {
+    root.dataset.theme = b.dataset.themeSet;
+    try { localStorage.setItem("theme", b.dataset.themeSet); } catch (e) { /* storage blocked: applies to this visit only */ }
+    mark();
+  }));
+  mark();
+}
+
 document.addEventListener("DOMContentLoaded", () => {
+  setupTheme();
   setupDemo();
   setupReveal();
   setupStageSwap();
