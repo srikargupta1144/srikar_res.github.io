@@ -15,9 +15,11 @@
   Created by: Srikar Gupta
   Created date: 2026-11-26
   Updated by: Srikar Gupta
-  Updated date: 2026-11-26
+  Updated date: 2026-12-29
 
   Change log:
+    2026-12-29  Srikar Gupta  Test, coverage and search figures matched to the latest runs.
+    2026-12-28  Srikar Gupta  Both app pictures retaken after the app's redesign.
     2026-11-26  Srikar Gupta  First version.
 -->
 <html lang="en">
@@ -53,8 +55,8 @@
     </div>
   </div>
   <figure style="margin:0" data-reveal>
-    <img src="assets/vra-recording.jpg" alt="The assistant listening to a spoken question, with a live level meter and Stop and send" width="828" height="442">
-    <figcaption>The assistant listening: live level meter, Stop and send, progress through each stage.</figcaption>
+    <img src="assets/vra-recording.jpg" alt="The assistant listening to a spoken question, with a live level meter, a timer, Stop and send, and quick-test questions above" width="1656" height="1122">
+    <figcaption>The assistant listening: live level meter, Stop and send, and quick-test questions with their expected answers.</figcaption>
   </figure>
 </header>
 
@@ -68,9 +70,9 @@
   </div>
   <div class="stats">
     <div data-reveal><b>1.000</b><span>Recall@5 with hybrid search and re-ranking, up from 0.933 for embeddings alone</span></div>
-    <div data-reveal><b>0.978</b><span>Mean reciprocal rank: the right passage is nearly always first</span></div>
+    <div data-reveal><b>0.975</b><span>Mean reciprocal rank: the right passage is nearly always first</span></div>
     <div data-reveal><b>5 of 5</b><span>questions outside the documents declined instead of guessed</span></div>
-    <div data-reveal><b>259</b><span>unit tests at 95 percent coverage, plus real-model and end-to-end suites</span></div>
+    <div data-reveal><b>339</b><span>unit tests at 97 percent coverage, plus real-model and end-to-end suites</span></div>
   </div>
 </section>
 
@@ -120,7 +122,7 @@
     <thead><tr><th scope="col">Choice</th><th scope="col">Why</th></tr></thead>
     <tbody>
       <tr><td>Chunks split at headings, about 500 tokens, 50 overlap</td><td>One topic per chunk; the heading repeated in each so it stands alone; overlap keeps boundary facts whole.</td></tr>
-      <tr><td>Hybrid search, not embeddings alone</td><td>Embeddings blur fee names, amounts and codes; BM25 catches them. Together they lifted Recall@5 to 0.967, and re-ranking to 1.000.</td></tr>
+      <tr><td>Hybrid search, not embeddings alone</td><td>Embeddings blur fee names, amounts and codes; BM25 catches them. Together they lifted Recall@5 from 0.933 to 1.000, and re-ranking lifted MRR from 0.934 to 0.975.</td></tr>
       <tr><td>Reciprocal rank fusion</td><td>Uses ranks only, so cosine and BM25 scores never need calibrating against each other.</td></tr>
       <tr><td>Evidence gate on the re-ranker score</td><td>Weak evidence never reaches the model: no invented answers and no wasted call.</td></tr>
       <tr><td>Numbered citations</td><td>A small model copies "[1]" reliably but mangles file names; code maps numbers to source and page.</td></tr>
@@ -136,15 +138,15 @@
     <div data-reveal>
       <h3>Search quality</h3>
       <p class="soft">30 answerable test questions over 36 chunks, no language model involved.</p>
-      <img src="assets/vra-answer.jpg" alt="An answer found in the documents, with its source and the time spent in each stage" width="828" height="562" loading="lazy" style="margin-top:24px">
+      <img src="assets/vra-answer.jpg" alt="A spoken question answered from the documents, with its numbered source, the recording and the time spent in each stage" width="1656" height="1180" loading="lazy" style="margin-top:24px">
     </div>
     <table class="data" data-reveal>
       <thead><tr><th scope="col">Search</th><th scope="col" class="num">Recall@5</th><th scope="col" class="num">MRR@10</th><th scope="col" class="num">Median time</th></tr></thead>
       <tbody>
-        <tr><td>Embeddings only (FAISS, BGE)</td><td class="num">0.933</td><td class="num">0.919</td><td class="num">51 ms</td></tr>
-        <tr><td>BM25 only</td><td class="num">0.967</td><td class="num">0.904</td><td class="num">under 1 ms</td></tr>
-        <tr><td>Hybrid (reciprocal rank fusion)</td><td class="num">0.967</td><td class="num">0.913</td><td class="num">48 ms</td></tr>
-        <tr class="best"><td>Hybrid and cross-encoder re-rank</td><td class="num">1.000</td><td class="num">0.978</td><td class="num">714 ms</td></tr>
+        <tr><td>Embeddings only (FAISS, BGE)</td><td class="num">0.933</td><td class="num">0.944</td><td class="num">28 ms</td></tr>
+        <tr><td>BM25 only</td><td class="num">0.967</td><td class="num">0.905</td><td class="num">under 1 ms</td></tr>
+        <tr><td>Hybrid (reciprocal rank fusion)</td><td class="num">1.000</td><td class="num">0.934</td><td class="num">29 ms</td></tr>
+        <tr class="best"><td>Hybrid and cross-encoder re-rank</td><td class="num">1.000</td><td class="num">0.975</td><td class="num">1.1 s</td></tr>
       </tbody>
     </table>
   </div>
@@ -182,7 +184,7 @@
 <section id="engineering" aria-labelledby="eng-h">
   <h2 id="eng-h" data-reveal>Engineering and problems solved</h2>
   <div class="stories">
-    <div data-reveal><h3>Tests at three levels</h3><p>259 fast unit tests at 95 percent coverage with a 90 percent floor, functional tests with the real models, and end-to-end tests against Ollama. GitHub Actions fails the build if Recall@5 drops below the baseline.</p></div>
+    <div data-reveal><h3>Tests at three levels</h3><p>339 fast unit tests at 97 percent coverage with a 90 percent floor, functional tests with the real models, and end-to-end tests against Ollama. GitHub Actions fails the build if Recall@5 drops below the baseline.</p></div>
     <div data-reveal><h3>"Kova" heard as "COVID"</h3><p>The small Whisper model did not know the brand name. A short vocabulary prompt fixed it, a cheap fix before reaching for a bigger model.</p></div>
     <div data-reveal><h3>Recordings of 0.18 seconds</h3><p>Every voice question failed with "no speech detected". The server log showed every clip was 0.18 seconds: the page only recorded while a button was held. Tap to record, Stop and send, a level meter and length checks fixed it.</p></div>
     <div data-reveal><h3>A security check in a library</h3><p>CI failed on Linux only: a new NLTK release refuses data files with more than one hard link, and uv installs packages with hard links. Copying instead of linking fixed it.</p></div>
